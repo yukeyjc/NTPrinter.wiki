@@ -23,11 +23,34 @@
 }];    
 ```
 
-### 2. 建立打印机连接
+### 2. 实例化NTPrinter打印机对象
+
+```
+- (nonnull instancetype)initWithHost:(NSString * _Nonnull)host port:(uint16_t)port mode:(enum PrinterModel)mode 
+```
+
+| 参数      | 描述 | 
+| :---        |    :---   | 
+| host      | IP地址      | 
+| port   | 端口        | 
+| mode   | 打印机型号       | 
+
+**示例**
+
+```
+NTPrinter *printer = [[NTPrinter alloc] initWithHost:@"192.168.123.100" port:9100 mode:PrinterModel_GPC80180];   
+```
+
+### 3. 建立打印机连接
 
 ```
 - (BOOL)connectPrinter:(NTPrinter * _Nonnull)printer completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
 ```
+
+| 参数      | 描述 | 
+| :---        |    :---   | 
+| printer      | 打印机对象       | 
+| completion   | 连接回调       | 
 
 **示例**
 ```
@@ -41,14 +64,20 @@ NTPrinter *printer = [[NTPrinter alloc] initWithHost:@"192.168.123.100" port:910
 }];    
 ```
 
-### 3. 断开打印机连接
+
+### 4. 断开打印机连接
 
 ```
 - (void)disconnectPrinter;
 ```
 
-### 4. 打印机连接状态
+### 5. 打印机连接状态
 
 ```
 - (BOOL)isPrinterConnected
 ```
+
+
+### 6. 列出打印机
+
+- (BOOL)printWithTemplate:(TKTemplateFormat * _Nonnull)template_ error:(NSError * _Nullable * _Nullable)error;
