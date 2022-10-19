@@ -23,7 +23,7 @@
 }];    
 ```
 
-### 2. 实例化NTPrinter打印机对象
+### 2. 实例化NTPrinter
 
 ```
 - (nonnull instancetype)initWithHost:(NSString * _Nonnull)host port:(uint16_t)port mode:(enum PrinterModel)mode 
