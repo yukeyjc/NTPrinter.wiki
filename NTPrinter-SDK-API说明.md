@@ -77,7 +77,36 @@ NTPrinter *printer = [[NTPrinter alloc] initWithHost:@"192.168.123.100" port:910
 - (BOOL)isPrinterConnected
 ```
 
+### 6. 实例化NTTemplateData模版数据
 
-### 6. 列出打印机
+```
+- (nonnull instancetype)initWithName:(NSString * _Nonnull)name data:(NSDictionary * _Nonnull)data 
+```
 
-- (BOOL)printWithTemplate:(TKTemplateFormat * _Nonnull)template_ error:(NSError * _Nullable * _Nullable)error;
+| 参数      | 描述 | 
+| :---        |    :---   | 
+| name      | 模版名称     | 
+| data   | 打印数据        | 
+
+**示例**
+
+```
+NTTemplateData *templateData = [[NTTemplateData alloc] initWithName:@"template_01" data:data];   
+```
+
+
+### 7. 打印标签
+
+- (BOOL)printWithTemplateData:(NTPrinter * _Nonnull)data completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
+
+**示例**
+```
+NTTemplateData *templateData = [[NTTemplateData alloc] initWithName:@"template_01" data:data]; 
+[printerManager printWithTemplateData: templateData completion:^(NTError *error) {
+    if (error) {
+       NSLog(@"发送打印机指令失败: %@(%ld)", error.message, error.type);
+    } else {
+       NSLog(@"发送打印机指令成功");
+    }
+}];    
+```
