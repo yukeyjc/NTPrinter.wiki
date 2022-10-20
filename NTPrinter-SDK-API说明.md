@@ -97,7 +97,9 @@ NTTemplateData *templateData = [[NTTemplateData alloc] initWithName:@"template_0
 
 ### 7. 打印标签
 
+```
 - (BOOL)printWithTemplateData:(NTPrinter * _Nonnull)data completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
+```
 
 **示例**
 ```
