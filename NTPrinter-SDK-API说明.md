@@ -41,70 +41,24 @@
 NTPrinter *printer = [[NTPrinter alloc] initWithHost:@"192.168.123.100" port:9100 mode:PrinterModel_GPC80180];   
 ```
 
-### 3. 建立打印机连接
+### 3. 打印标签
 
 ```
-- (BOOL)connectPrinter:(NTPrinter * _Nonnull)printer completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
-```
-
-| 参数      | 描述 | 
-| :---        |    :---   | 
-| printer      | 打印机对象       | 
-| completion   | 连接回调       | 
-
-**示例**
-```
-NTPrinter *printer = [[NTPrinter alloc] initWithHost:@"192.168.123.100" port:9100 mode:PrinterModel_GPC80180];
-[printerManager connectPrinter:printer completion:^(NTError *error) {
-    if (error) {
-       NSLog(@"连接打印机失败: %@(%ld)", error.message, error.type);
-    } else {
-       NSLog(@"连接打印机成功");
-    }
-}];    
-```
-
-
-### 4. 断开打印机连接
-
-```
-- (void)disconnectPrinter;
-```
-
-### 5. 打印机连接状态
-
-```
-- (BOOL)isPrinterConnected
-```
-
-### 6. 实例化NTTemplateData模版数据
-
-```
-- (nonnull instancetype)initWithName:(NSString * _Nonnull)name data:(NSDictionary * _Nonnull)data 
+- (void)printWithNTPrinter:(NTPrinter * _Nonnull)printer templateName:(NSString * _Nonnull)name templateData:(NSString * _Nonnull)data completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
 ```
 
 | 参数      | 描述 | 
 | :---        |    :---   | 
-| name      | 模版名称     | 
-| data   | 打印数据        | 
+| printer | 打印机实例      | 
+| name | 模板名称        | 
+| data | 打印数据 *内容待定     | 
 
-**示例**
-
-```
-NTTemplateData *templateData = [[NTTemplateData alloc] initWithName:@"template_01" data:data];   
-```
-
-
-### 7. 打印标签
-
-```
-- (BOOL)printWithTemplateData:(NTPrinter * _Nonnull)data completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
-```
 
 **示例**
 ```
-NTTemplateData *templateData = [[NTTemplateData alloc] initWithName:@"template_01" data:data]; 
-[printerManager printWithTemplateData: templateData completion:^(NTError *error) {
+NTPrinter *printer = [[NTPrinter alloc] initWithHost:@"192.168.123.100" port:9100 mode:PrinterModel_GPC80180];   
+NSDictionary *data = [NSDictionary dictionaryWithObject:@"name" forKey:@"zs"];  //目前只是样例后续会补充
+[printerManager printWithNTPrinter: printer templateName: @"template_1" templateData:data completion:^(NTError *error) {
     if (error) {
        NSLog(@"发送打印机指令失败: %@(%ld)", error.message, error.type);
     } else {
