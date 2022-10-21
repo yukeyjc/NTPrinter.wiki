@@ -44,7 +44,7 @@ NTPrinter *printer = [[NTPrinter alloc] initWithHost:@"192.168.123.100" port:910
 ### 3. 打印标签
 
 ```
-- (void)printWithNTPrinter:(NTPrinter * _Nonnull)printer templateName:(NSString * _Nonnull)name templateData:(NSString * _Nonnull)data completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
+- (void)printWithNTPrinter:(NTPrinter * _Nonnull)printer templateName:(NSString * _Nonnull)name templateData:(NSDictionary * _Nonnull)data completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
 ```
 
 | 参数      | 描述 | 
