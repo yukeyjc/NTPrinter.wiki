@@ -73,6 +73,7 @@
 | :---        |    :---   | 
 | name | 模板名称        | 
 | templateData | 打印数据   | 
+| completion   | 打印回调       | 
 
 
 **示例**
