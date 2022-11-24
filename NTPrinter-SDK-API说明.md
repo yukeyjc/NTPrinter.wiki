@@ -45,3 +45,12 @@
         }
     }];
 ```
+
+**NTPrinterTemplateMode说明**
+```
+typedef SWIFT_ENUM(NSInteger, NTPrinterTemplateMode, closed) {
+  NTPrinterTemplateModeGPC08180_T1 = 1,  //日结
+  NTPrinterTemplateModeGPC08180_T2 = 2,  //小票
+  NTPrinterTemplateModeGKP888_T1 = 3,    //面单
+};
+```
