@@ -21,66 +21,27 @@
     }];  
 ```
 
-### 2. 连接打印机
+### 2. 打印标签
 
 ```
-- (void)connectNTPrinterWithIp:(NSString * _Nonnull)ip port:(int32_t)port completion:(void (^ _Nonnull)(enum NTPrinterConnectState))completion;
+- (void)printTemplateWithIp:(NSString * _Nonnull)ip port:(NSInteger)port mode:(enum NTPrinterTemplateMode)mode userDatas:(NSArray<NSDictionary<NSString *, id> *> * _Nonnull)userDatas completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
 ```
 
 | 参数      | 描述 | 
 | :---        |    :---   | 
-| ip      | IP地址      | 
-| port   | 端口        | 
-| completion   | 连接状态回调       | 
+| ip |  打印机IP | 
+| port | 打印机端口   | 
+| mode | 模板类型  NTPrinterTemplateMode   | 
+| userDatas| 打印数据  | 
+
 
 **示例**
-
 ```
-[[NTPrinter shared] connectNTPrinterWithIp:@"192.168.3.222" port:9100 completion:^(enum NTPrinterConnectState state) {
-        self.ntState = state;
-        switch (state) {
-            case NTPrinterConnectStateNotFound:
-                self.printerState.text = @"打印机连接状态: NTPrinterConnectStateNotFound";
-                break;
-            case NTPrinterConnectStateDisconnect:
-                self.printerState.text = @"打印机连接状态: NTPrinterConnectStateDisconnect";
-                break;
-            case NTPrinterConnectStateConnecting:
-                self.printerState.text = @"打印机连接状态: NTPrinterConnectStateConnecting";
-                break;
-            case NTPrinterConnectStateConnected:
-                self.printerState.text = @"打印机连接状态: NTPrinterConnectStateConnected";
-                break;
-            case NTPrinterConnectStateTimeOut:
-                self.printerState.text = @"打印机连接状态: NTPrinterConnectStateTimeOut";
-                break;
-            case NTPrinterConnectStateFailt:
-                self.printerState.text = @"打印机连接状态: NTPrinterConnectStateFailt";
-                break;
-            default:
-                break;
+    [[NTPrinter shared] printTemplateWithIp:@"192.168.3.222" port:9100 mode:NTPrinterTemplateModeGPC08180_T2 userDatas:@[data] completion:^(NTError * _Nullable  error) {
+        if (error == nil) {
+            NSLog(@"打印指令成功");
+        }else {
+            NSLog(error.message);
         }
     }];
-```
-
-### 3. 打印标签
-
-```
-- (void)printTemplateWithName:(NSString * _Nonnull)name templateData:(NSDictionary<NSString *, id> * _Nonnull)templateData completion:(void (^ _Nonnull)(NTError * _Nullable))completion;
-```
-
-| 参数      | 描述 | 
-| :---        |    :---   | 
-| name | 模板名称        | 
-| templateData | 打印数据   | 
-| completion   | 打印回调       | 
-
-
-**示例**
-```
-    [[NTPrinter shared] printTemplateWithName:@"GPC08180_T1"  templateData:data completion:^(NTError * _Nullable  error) {
-        if (error == nil) {
-            NSLog(@"发送打印指令成功");
-        }
-    }]; 
 ```
